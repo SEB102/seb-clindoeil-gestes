@@ -83,6 +83,7 @@
     <div class="row" id="axisRow" hidden><span>Mouvement</span><select id="axis"><option value="v">Haut / bas</option><option value="h">Gauche / droite</option></select></div>
     <div class="row" id="ampRow" hidden><span>Sensibilité <b id="ampV">1,0×</b></span><input type="range" id="amp" min="0.5" max="2.5" step="0.1" value="1" title="Plus c'est grand, moins il faut bouger pour parcourir toute la plage"></div>
 
+    <div class="row"><span>Caméra</span><select id="cam"><option value="">Caméra par défaut</option></select></div>
     <button id="fs" type="button">⛶ Plein écran</button>
 
     <details class="spoiler"><summary>Image caméra</summary>
@@ -543,6 +544,31 @@ function handSignals(res) {
   return null;
 }
 
+// ── Choix de la caméra (ordinateur, téléphone avant/arrière, webcam USB…) ──
+async function listCams() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+  const cur = video.srcObject && video.srcObject.getVideoTracks()[0], curId = cur && cur.getSettings().deviceId;
+  const sel = $('cam'); sel.innerHTML = '';
+  devs.forEach((d, k) => { const o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || ('Caméra ' + (k + 1)); sel.appendChild(o); });
+  if (!devs.length) { const o = document.createElement('option'); o.value = ''; o.textContent = 'Aucune caméra'; sel.appendChild(o); }
+  if (curId && [...sel.options].some(o => o.value === curId)) sel.value = curId;
+}
+async function openCam(id) {
+  if (video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
+  const c = id ? { deviceId: { exact: id } } : { facingMode: 'user' };
+  video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, ...c } });
+  await video.play();
+  lastT = -1;
+  try { localStorage.setItem('clindoeil-gestes-cam', id); } catch (e) {}
+  await listCams();
+}
+$('cam').onchange = async () => {
+  try { await openCam($('cam').value); status(HINT[src()]); }
+  catch (e) { status('Caméra indisponible : ' + (e && e.message || e)); }
+};
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', () => listCams().catch(() => {}));
+
 async function start() {
   if (running) return;
   $('start').hidden = true;
@@ -551,8 +577,8 @@ async function start() {
     fileset = await FilesetResolver.forVisionTasks('.');
     await ensureModels();
     status('Caméra…');
-    video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' } });
-    await video.play();
+    let saved = ''; try { saved = localStorage.getItem('clindoeil-gestes-cam') || ''; } catch (e) {}
+    try { await openCam(saved); } catch (e) { if (!saved) throw e; await openCam(''); }
     running = true; status(HINT[src()]);
   } catch (err) {
     status('Erreur : ' + (err && err.message || err));

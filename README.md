@@ -6,6 +6,7 @@ Un mouvement du corps pilote la musique. On choisit **l'élément mobile**, puis
 - **Yeux** : ouverture des paupières (comme SEB-CLINDOEIL), regard à droite/gauche pour changer d'accord.
 - **Tête** : haut/bas ou gauche/droite au choix. Bouton « Recentrer la tête » pour fixer la position de repos.
 - **Main gauche** ou **main droite** : haut/bas ou gauche/droite au choix (la main doit rester visible de la caméra).
+- **Caméra** : liste des caméras (ordinateur, téléphone avant/arrière, webcam USB), choix mémorisé.
 - Curseur **Sensibilité** : plus c'est grand, moins il faut bouger pour parcourir toute la plage.
 Haut = droite = valeur 127 (vue miroir). Les modèles ne se chargent que s'ils servent (visage / main).
 
