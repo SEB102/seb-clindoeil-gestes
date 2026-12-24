@@ -14,6 +14,9 @@ Haut = droite = valeur 127 (vue miroir). Les modèles ne se chargent que s'ils s
 - **Accords (grille)** : saisir une grille (`C Am7 Dm7 G7` par défaut, l'anatole). La valeur est répartie sur les notes de l'accord, de la basse (octave 2, redoublée à l'octave 1) sur 1 ou 2 octaves. Changement d'accord : **barre d'espace**, **toucher l'écran** (tactile), clic sur un accord, ou regard à droite/gauche (élément « Yeux »).
 - **Gamme** : gamme, fondamentale, note mini et note maxi (DO4 = 60).
 
+## Version Noël
+`noel.html` : deux boutons chargent la grille de « Petit Papa Noël » ou de « Petit garçon ». En ligne : https://seb102.github.io/seb-clindoeil-gestes/noel.html — en local : http://localhost:8803/noel.html
+
 ## Sorties
 **Audio (piano)**, **MIDI** (note ou contrôleur), **OSC**.
 
