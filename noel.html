@@ -79,11 +79,11 @@
     <button class="main" id="start" hidden>Réessayer</button>
     <div id="status"></div>
 
-    <div class="row"><span>Élément mobile</span><select id="src"><option value="eyes">Yeux (ouverture)</option><option value="head">Tête</option><option value="lhand">Main gauche</option><option value="rhand">Main droite</option></select></div>
-    <div class="row" id="respRow"><span>Réponse</span><select id="resp"><option value="pos" selected>Position (note selon l'axe)</option><option value="speed">Mouvement (vitesse → flux, notes au hasard)</option></select></div>
+    <div class="row"><span>Élément mobile</span><select id="src"><option value="eyes">Yeux (ouverture)</option><option value="head">Tête</option><option value="lhand">Main gauche</option><option value="rhand" selected>Main droite</option></select></div>
+    <div class="row" id="respRow"><span>Réponse</span><select id="resp"><option value="pos">Position (note selon l'axe)</option><option value="speed" selected>Mouvement (vitesse → flux, notes au hasard)</option></select></div>
     <div class="row" id="axisRow" hidden><span>Mouvement</span><select id="axis"><option value="v">Haut / bas</option><option value="h">Gauche / droite</option></select></div>
     <div class="row" id="ampRow" hidden><span>Sensibilité <b id="ampV">1,0×</b></span><input type="range" id="amp" min="0.5" max="2.5" step="0.1" value="1" title="Plus c'est grand, moins il faut bouger pour parcourir toute la plage"></div>
-    <div class="row" id="vmaxRow" hidden><span>Vitesse max (VMAX) <b id="vmaxV">2,5</b></span><input type="range" id="vmax" min="0" max="1" step="0.005" value="0.785" title="Vitesse à partir de laquelle une note est jouée toutes les 50 ms ; échelle exponentielle (réglage plus fin aux faibles vitesses)"><div class="bar"><i id="barSp"></i></div></div>
+    <div class="row" id="vmaxRow" hidden><span>Vitesse max (VMAX) <b id="vmaxV">4,5</b></span><input type="range" id="vmax" min="0" max="1" step="0.005" value="0.965" title="Vitesse à partir de laquelle une note est jouée toutes les 50 ms ; échelle exponentielle (réglage plus fin aux faibles vitesses)"><div class="bar"><i id="barSp"></i></div></div>
 
     <div class="row"><span>Caméra</span><select id="cam"><option value="">Caméra par défaut</option></select></div>
     <button id="fs" type="button">⛶ Plein écran</button>
@@ -112,6 +112,7 @@
         <div class="row"><span>Jeu</span><select id="play"><option value="chords" selected>Accords (grille)</option><option value="scale">Gamme</option></select></div>
         <div id="chordOpts">
           <div class="duo"><button type="button" class="song" data-grid="G D G G C G G7 C G Em D G D G G C G G7 C G Em D G">Petit Papa Noël</button><button type="button" class="song" data-grid="C G F G7 C F C G7 C G7 F C Am D7 G7">Petit garçon</button></div>
+          <button type="button" id="depart" title="Joue les deux notes de départ au piano">🎹 Notes de départ : Sol → Ré</button>
           <div class="row"><span>Grille d'accords</span><textarea id="grid" rows="3" spellcheck="false">G D G G C G G7 C G Em D G D G G C G G7 C G Em D G</textarea></div>
           <div id="cells" class="cells"></div>
           <div class="row"><span>Changement d'accord (+ barre d'espace, toucher)</span><select id="cg"><option value="right">Regard à droite</option><option value="left">Regard à gauche</option><option value="off">Barre d'espace / toucher seulement</option></select></div>
@@ -441,6 +442,14 @@ try { const g = localStorage.getItem('clindoeil-accords-noel'); if (g) $('grid')
 $('grid').oninput = parseGrid;
 // Boutons Noël : chargent la grille de la chanson, puis rendent le clavier (barre d'espace = accord suivant)
 for (const b of document.querySelectorAll('.song')) b.onclick = () => { $('grid').value = b.dataset.grid; parseGrid(); b.blur(); };
+// Notes de départ : Sol4 puis Ré4 au piano
+$('depart').onclick = async () => {
+  $('depart').blur();
+  await Tone.start(); await Tone.loaded();
+  const t = Tone.now() + 0.05;
+  piano.triggerAttackRelease('G4', 0.9, t, 1);
+  piano.triggerAttackRelease('D4', 1.2, t + 1, 1);
+};
 parseGrid();
 // Le clavier doit agir dès le chargement : la page prend le focus, et les listes le rendent après un choix
 document.body.tabIndex = -1; try { window.focus(); document.body.focus(); } catch (e) {}
