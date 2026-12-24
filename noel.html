@@ -111,7 +111,7 @@
       <div id="noteOpts">
         <div class="row"><span>Jeu</span><select id="play"><option value="chords" selected>Accords (grille)</option><option value="scale">Gamme</option></select></div>
         <div id="chordOpts">
-          <div class="duo"><button type="button" class="song" data-grid="G D G G C G G7 C G Em D G D G G C G G7 C G Em D G">Petit Papa Noël</button><button type="button" class="song" data-grid="C G F G7 C F C G7 C G7 F C Am D7 G7">Petit garçon</button></div>
+          <div class="duo"><button type="button" class="song" data-notes="G4 D4" data-noms="Sol → Ré" data-grid="G D G G C G G7 C G Em D G D G G C G G7 C G Em D G">Petit Papa Noël</button><button type="button" class="song" data-notes="G4 E4" data-noms="Sol → Mi" data-grid="C G F G7 C F C G7 C G7 F C Am D7 G7">Petit garçon</button></div>
           <button type="button" id="depart" title="Joue les deux notes de départ au piano">🎹 Notes de départ : Sol → Ré</button>
           <div class="row"><span>Grille d'accords</span><textarea id="grid" rows="3" spellcheck="false">G D G G C G G7 C G Em D G D G G C G G7 C G Em D G</textarea></div>
           <div id="cells" class="cells"></div>
@@ -441,14 +441,19 @@ function nextChord() {
 try { const g = localStorage.getItem('clindoeil-accords-noel'); if (g) $('grid').value = g; } catch (e) {}
 $('grid').oninput = parseGrid;
 // Boutons Noël : chargent la grille de la chanson, puis rendent le clavier (barre d'espace = accord suivant)
-for (const b of document.querySelectorAll('.song')) b.onclick = () => { $('grid').value = b.dataset.grid; parseGrid(); b.blur(); };
-// Notes de départ : Sol4 puis Ré4 au piano
+for (const b of document.querySelectorAll('.song')) b.onclick = () => { $('grid').value = b.dataset.grid; parseGrid(); choisir(b); b.blur(); };
+// Notes de départ : celles de la chanson choisie (au chargement, retrouvée d'après la grille mémorisée)
+let chanson;
+function choisir(b) { chanson = b; $('depart').textContent = '🎹 Notes de départ : ' + b.dataset.noms; }
+const songs = [...document.querySelectorAll('.song')];
+choisir(songs.find(b => b.dataset.grid === $('grid').value.trim()) || songs[0]);
 $('depart').onclick = async () => {
   $('depart').blur();
   await Tone.start(); await Tone.loaded();
   const t = Tone.now() + 0.05;
-  piano.triggerAttackRelease('G4', 0.9, t, 1);
-  piano.triggerAttackRelease('D4', 1.2, t + 1, 1);
+  const [n1, n2] = chanson.dataset.notes.split(' ');
+  piano.triggerAttackRelease(n1, 0.9, t, 1);
+  piano.triggerAttackRelease(n2, 1.2, t + 1, 1);
 };
 parseGrid();
 // Le clavier doit agir dès le chargement : la page prend le focus, et les listes le rendent après un choix
