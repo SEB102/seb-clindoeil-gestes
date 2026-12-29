@@ -7,7 +7,7 @@ const { server, clamp127 } = require('./server.js');
 
 // Encodage OSC : "/a" ,i 127
 assert.deepStrictEqual([...oscInt('/a', 127)], [0x2f,0x61,0,0, 0x2c,0x69,0,0, 0,0,0,127]);
-assert.strictEqual(oscInt('/clindoeil', 0).length % 4, 0);
+assert.strictEqual(oscInt('/gesteson', 0).length % 4, 0);
 assert.strictEqual(clamp127(300), 127); assert.strictEqual(clamp127(-5), 0); assert.strictEqual(clamp127(63.6), 64);
 
 // Bout en bout : WebSocket -> serveur -> UDP

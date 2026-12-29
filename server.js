@@ -1,4 +1,4 @@
-// SEB-CLINDOEIL-GESTES — sert la page et relaie les valeurs 0..127 de la page vers OSC (UDP).
+// SEB-GESTESON-SOLO — sert la page et relaie les valeurs 0..127 de la page vers OSC (UDP).
 // Le navigateur ne sait pas émettre en UDP : la page parle à ce serveur par WebSocket.
 const http = require('http');
 const fs = require('fs');
@@ -14,7 +14,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 const udp = dgram.createSocket('udp4');
 udp.on('error', e => console.error('UDP :', e.message));
 
-// Sortie MIDI : petit programme CoreMIDI qui crée le port virtuel « SEB-CLINDOEIL »
+// Sortie MIDI : petit programme CoreMIDI qui crée le port virtuel « SEB-GESTESON-SOLO »
 let midi = null;
 function startMidi() {
   if (process.platform !== 'darwin') return;   // Windows / autres : le MIDI passe par le Web MIDI du navigateur (loopMIDI)
@@ -31,7 +31,7 @@ function startMidi() {
 const clampN = (v, a, b) => Math.max(a, Math.min(b, Math.round(+v) || 0));
 
 // Destination par défaut, modifiable depuis la page
-let dest = { host: '127.0.0.1', port: 7400, address: '/clindoeil' };
+let dest = { host: '127.0.0.1', port: 7400, address: '/gesteson' };
 const clamp127 = v => Math.max(0, Math.min(127, Math.round(+v) || 0));
 
 const server = http.createServer((req, res) => {
@@ -109,7 +109,7 @@ function handle(text, socket) {
 
 if (require.main === module) {
   startMidi();
-  server.listen(HTTP_PORT, '127.0.0.1', () => console.log('SEB-CLINDOEIL-GESTES : http://localhost:' + HTTP_PORT + '/'));
+  server.listen(HTTP_PORT, '127.0.0.1', () => console.log('SEB-GESTESON-SOLO : http://localhost:' + HTTP_PORT + '/'));
 }
 process.on('exit', () => { if (midi) midi.kill(); });
 module.exports = { server, clamp127, startMidi };

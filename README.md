@@ -1,4 +1,4 @@
-# SEB-CLINDOEIL-GESTES
+# SEB-GESTESON-SOLO
 
 Un mouvement du corps pilote la musique. On choisit **l'élément mobile**, puis la sortie ; l'app s'adapte.
 

@@ -1,12 +1,12 @@
-// Crée un port MIDI virtuel « SEB-CLINDOEIL » (source) visible dans Live, GarageBand, Max…
+// Crée un port MIDI virtuel « SEB-GESTESON-SOLO » (source) visible dans Live, GarageBand, Max…
 // Lit sur l'entrée standard des lignes « statut data1 data2 » (entiers) et les envoie en MIDI.
 #include <CoreMIDI/CoreMIDI.h>
 #include <stdio.h>
 
 int main(void) {
   MIDIClientRef client; MIDIEndpointRef src;
-  if (MIDIClientCreate(CFSTR("SEB-CLINDOEIL"), NULL, NULL, &client)) return 1;
-  if (MIDISourceCreate(client, CFSTR("SEB-CLINDOEIL"), &src)) return 2;
+  if (MIDIClientCreate(CFSTR("SEB-GESTESON-SOLO"), NULL, NULL, &client)) return 1;
+  if (MIDISourceCreate(client, CFSTR("SEB-GESTESON-SOLO"), &src)) return 2;
   setvbuf(stdout, NULL, _IONBF, 0);
   puts("pret");
   int s, a, b;

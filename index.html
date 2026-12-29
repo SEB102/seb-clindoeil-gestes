@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SEB-CLINDOEIL-GESTES</title>
+<title>SEB-GESTESON-SOLO</title>
 <style>
   :root { --bg:#0e0f12; --fg:#e8e8ea; --mut:#8b8d96; --acc:#00e5ff; --card:#181a20; }
   * { box-sizing:border-box; }
@@ -66,7 +66,7 @@
 </style>
 </head>
 <body>
-<h1>SEB-CLINDOEIL-GESTES</h1>
+<h1>SEB-GESTESON-SOLO</h1>
 <div class="wrap">
   <div class="vid">
     <video id="video" playsinline muted style="display:none"></video>
@@ -149,13 +149,13 @@
     <details class="spoiler" id="oscOpts"><summary>Destination OSC</summary>
     <div class="row"><span>Adresse IP</span><input type="text" id="oHost" value="127.0.0.1"></div>
     <div class="row"><span>Port</span><input type="number" id="oPort" value="7400" min="1" max="65535"></div>
-    <div class="row"><span>Adresse OSC</span><input type="text" id="oAddr" value="/clindoeil"></div>
+    <div class="row"><span>Adresse OSC</span><input type="text" id="oAddr" value="/gesteson"></div>
     </details>
   </div>
 </div>
 
 <footer>
-  SEB-CLINDOEIL-GESTES · Sébastien Gay · Décembre 2026 · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Licence CC BY-NC 4.0</a><br>
+  SEB-GESTESON-SOLO · Sébastien Gay · Décembre 2026 · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Licence CC BY-NC 4.0</a><br>
   Piano : <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano</a> par Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>) · Détection : <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker" target="_blank" rel="noopener">MediaPipe Hand Landmarker</a> et <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker" target="_blank" rel="noopener">MediaPipe Face Landmarker</a> par Google (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>)
 <br>Salles de réverbération (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ; extraits raccourcis et rééchantillonnés) : <a href="https://zenodo.org/records/4007388" target="_blank" rel="noopener">Detmold Spatial Room Impulse Responses</a> (S. V. Amengual Gari, B. Sahin, D. Eddy, M. Kob) · <a href="https://zenodo.org/records/7560885" target="_blank" rel="noopener">House of Commons – Acoustic Reconstruction</a> (A. Foteinou, D. Murphy, J. P. D. Cooper), Divinity School d'Oxford · <a href="https://zenodo.org/records/4040994" target="_blank" rel="noopener">The Acoustic Environment of York Minster's Chapter House</a> (L. Álvarez-Morales, M. Lopez, Á. Álvarez-Corbacho)</footer>
 
@@ -329,7 +329,7 @@ function audioMute() { if (piano && pianoReady) piano.releaseAll(); lastAudioN =
 $('room').onchange = loadRoom;
 $('rev').oninput = () => { const x = +$('rev').value; $('revV').textContent = Math.round(x * 100) + ' %'; if (revOut) revOut.gain.value = $('room').value === 'aucune' ? 0 : x; };
 $('vol').oninput = () => { const x = +$('vol').value; $('volV').textContent = x.toFixed(2); if (pianoGain) pianoGain.gain.value = x * GAIN_MAKEUP_PIANO; };
-// ── Sortie MIDI directe : port virtuel « SEB-CLINDOEIL » ──
+// ── Sortie MIDI directe : port virtuel « SEB-GESTESON-SOLO » ──
 // Contrôleur : la valeur 0..127 suit la paupière. Note : elle est répartie sur les notes de la gamme choisie.
 let noteOn = false;
 const mval = id => Math.round(+$(id).value) || 0;
@@ -348,7 +348,7 @@ let midiAccess = null;
 function refreshPorts() {
   const sel = $('mport'), prev = sel.value; sel.innerHTML = '';
   const add = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); };
-  if (ws && ws.readyState === 1) add('srv', 'SEB-CLINDOEIL (port virtuel, serveur local)');
+  if (ws && ws.readyState === 1) add('srv', 'SEB-GESTESON-SOLO (port virtuel, serveur local)');
   if (midiAccess) for (const o of midiAccess.outputs.values()) add('wm:' + o.id, o.name);
   if (!sel.options.length) add('', 'Aucun port disponible');
   if (midiAccess) $('mportS').textContent = sel.value ? '' : '(aucun port : Mac = activez le pilote IAC ; Windows = lancez loopMIDI et créez un port)';
